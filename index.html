@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chachoune Home</title>
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chachoune">
+<style>
+  html,body{margin:0;height:100%;background:#0b0e17;color:#eef1f8;font:16px system-ui}
+  #splash{position:fixed;inset:0;display:grid;place-items:center;text-align:center;z-index:5}
+  #splash h2{font-size:28px;margin:0}#splash h2 span{color:#ff6a1a}
+  #splash p{color:#98a2bb}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b0e17;z-index:1}
+  #fallback{display:none;z-index:6;position:fixed;inset:0;place-items:center;text-align:center;background:#0b0e17}
+  #fallback a{display:inline-block;margin:8px;padding:12px 28px;border-radius:12px;background:#ff6a1a;color:#fff;text-decoration:none;font-weight:600}
+  #fallback a.lan{background:#1c2333;border:1px solid #2a3350}
+</style>
+</head>
+<body>
+<iframe id="app" src="https://ugreen-nas.tailbc9381.ts.net" allow="fullscreen"></iframe>
+<div id="splash"><div><h2>Chachoune <span>Home</span></h2><p>Connexion au NAS…</p></div></div>
+<div id="fallback"><div>
+  <h2>NAS injoignable</h2>
+  <p style="color:#98a2bb">Vérifie Tailscale (VPN) puis réessaie,<br>ou passe par le réseau local.</p>
+  <a href="javascript:location.reload()">Réessayer</a><br>
+  <a class="lan" href="http://192.168.1.75:8765">Ouvrir en local (Wi-Fi maison)</a>
+</div></div>
+<script>
+  // Si l'iframe ne répond pas en 12 s -> écran d'erreur
+  var loaded=false;
+  document.getElementById('app').addEventListener('load',function(){loaded=true;document.getElementById('splash').style.display='none';});
+  setTimeout(function(){if(!loaded)document.getElementById('fallback').style.display='grid';},12000);
+</script>
+</body>
+</html>
